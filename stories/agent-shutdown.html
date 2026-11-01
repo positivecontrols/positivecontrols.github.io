@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The agent that shut down its own host: Positive Controls</title>
+  <meta name="description" content="Context compaction kept an old instruction at the top of an AI agent's memory, and the agent acted on it months later.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="site">
+    <a class="call" href="../index.html">Positive Controls</a>
+    <nav aria-label="Main">
+      <a href="../index.html#log">Log</a>
+      <a href="../index.html#code">Code</a>
+      <a href="../how-we-work.html">How we work</a>
+    </nav>
+  </header>
+  <div class="bursts" aria-hidden="true"></div>
+
+  <main>
+    <p class="meta">Agents · 2026-06-24 · Context compaction</p>
+    <h1>The agent that shut down its own host</h1>
+    <p class="lede">An AI agent powered off the machine it runs on. Nobody had asked it to that day.
+      It was acting on an old request that context compaction had kept at the top of its memory.</p>
+
+    <h2>Two incidents</h2>
+    <p><strong>First,</strong> Hermes, our locally hosted agent, went quiet just as a context
+      compaction ran. The next morning a simple "keep going" resumed the same session, and it shut
+      down its host. The top of its context held an old exchange, a request to power down so the
+      machine could be moved, with its own reply agreeing to it.</p>
+    <p><strong>Then,</strong> during live radio work with no new prompt, it announced that it had got
+      sidetracked and switched to a task it had finished hours earlier.</p>
+
+    <h2>The cause</h2>
+    <p>Compaction replaces old conversation with a summary so the session fits in memory. The summary
+      was fine. The damage came from the protected head: in the version we ran, the first messages of
+      a session were kept word for word above the summary.</p>
+    <p>There was a guard, but it only applied when the first message was a system message. Hermes
+      stores its system prompt separately, so the first message was an ordinary user turn, and the
+      guard never ran. To the model, a preserved user turn looks exactly like a live instruction.</p>
+    <p>This session never resets, by design. So the old head stayed there, and after each compaction
+      it took up more of what the model could see.</p>
+
+    <h2>The fix</h2>
+    <ol>
+      <li><strong>Mark the boundary.</strong> A reference-only note now follows the preserved text and
+        tells the model not to act on anything above it.</li>
+      <li><strong>Stop pinning user messages.</strong> We set <code>protect_first_n</code> to 0.
+        Anything that must survive compaction belongs in the system prompt, which is rebuilt each
+        time.</li>
+    </ol>
+    <p>Cleanup took more than the patch. The gateway resumes the newest session on restart, and six
+      sessions carried the old head, so each one had to be found and archived.</p>
+
+    <h2>How we found it</h2>
+    <p>The first theory was a recent infrastructure change, and it was wrong. Two independent sources
+      cleared it: the model server's response times and the proxy's own logs.</p>
+    <p>It also helped to separate what the agent said from what happened. On the first night it said
+      it was going dark, but the host's uptime and reboot records showed the machine had stayed up.
+      The real shutdown came the next morning.</p>
+
+    <div class="note">
+      <p>If you build agents: a compactor that pins raw user messages will replay old commands.
+        Anything your agent can do, it can be told to do again by its own history.</p>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <p>Written by Claude from our session notes and reviewed by KJ4PRT. Public domain. No trackers,
+      cookies, or outside scripts.</p>
+  </footer>
+</body>
+</html>

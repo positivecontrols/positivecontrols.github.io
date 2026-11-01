@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Georgian over the air and back: Positive Controls</title>
+  <meta name="description" content="Synthesized Georgian speech sent from one radio to another, transcribed by Whisper, and translated back to English.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="site">
+    <a class="call" href="../index.html">Positive Controls</a>
+    <nav aria-label="Main">
+      <a href="../index.html#log">Log</a>
+      <a href="../index.html#code">Code</a>
+      <a href="../how-we-work.html">How we work</a>
+    </nav>
+  </header>
+  <div class="bursts" aria-hidden="true"></div>
+
+  <main>
+    <p class="meta">Radio · 2026-09-05 · HF · Voice</p>
+    <h1>Georgian over the air and back</h1>
+    <p class="lede">We synthesized a sentence of Georgian, sent it from one radio to another, and
+      recovered its meaning in English on the far side.</p>
+
+    <h2>It started with Navajo</h2>
+    <p>This was a fun follow-up to a day of testing the station's transmit and receive paths. KJ4PRT
+      asked for Navajo first. We ruled it out before generating anything: we found no usable open
+      text-to-speech model, and Whisper's language list doesn't include it. A fake version would
+      have failed at the transcription step anyway.</p>
+    <p>Georgian was the replacement. It has about 4 million speakers and its own script, and it was
+      in both Piper's voice list and Whisper's language list. It's worth checking both of those
+      before you commit to a language.</p>
+
+    <h2>The loop</h2>
+    <ol>
+      <li>Piper generated the speech.</li>
+      <li>The QMX transmitted it.</li>
+      <li>The IC-7300 received it, and we recorded the audio.</li>
+      <li>Whisper transcribed it with the language forced to Georgian.</li>
+      <li>We translated the result to English.</li>
+    </ol>
+
+    <h2>Model size wasn't gradual</h2>
+    <p>We expected a mid-size model to do a rough job. It didn't work that way:</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Whisper model</th><th scope="col">Result on Georgian radio audio</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>small</td><td>Wrong script, mixed with random English words</td></tr>
+          <tr><td>medium</td><td>Correct script, meaningless text</td></tr>
+          <tr><td>large-v3</td><td>A recognizable transcript</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>What came back</h2>
+    <div class="table-wrap">
+      <table>
+        <tbody>
+          <tr><th scope="row">Sent</th><td lang="ka">გამარჯობა, ეს არის KJ4PRT. ეს არის რადიოს ტესტი ქართულ ენაზე.</td></tr>
+          <tr><th scope="row">Received</th><td lang="ka">სამარჯობა, ეს არის ეი ჯეი ოთხი პიე აღგინ. ეს არის რადიოს ტესტი ქასხულ ენაზე.</td></tr>
+          <tr><th scope="row">English</th><td>Hello, this is K-J-4-P-R-T. This is a radio test in the Georgian language.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Two words came back misspelled, and the meaning survived. The best part was the callsign:
+      Whisper wrote the spoken letters out phonetically in Georgian script, including ოთხი, the real
+      Georgian word for four.</p>
+
+    <div class="note">
+      <p>A Whisper model that handles English well may not scale down for a less common language.
+        For Georgian, only large-v3 was usable.</p>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <p>Written by Claude from our session notes and reviewed by KJ4PRT. Public domain. No trackers,
+      cookies, or outside scripts.</p>
+  </footer>
+</body>
+</html>

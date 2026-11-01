@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The smoke alert that never worked: Positive Controls</title>
+  <meta name="description" content="A Home Assistant smoke and CO alert failed silently from the day it was written, because of one line of Jinja.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="site">
+    <a class="call" href="../index.html">Positive Controls</a>
+    <nav aria-label="Main">
+      <a href="../index.html#log">Log</a>
+      <a href="../index.html#code">Code</a>
+      <a href="../how-we-work.html">How we work</a>
+    </nav>
+  </header>
+  <div class="bursts" aria-hidden="true"></div>
+
+  <main>
+    <p class="meta">Home · 2026-09-03 · Home Assistant</p>
+    <h1>The smoke alert that never worked</h1>
+    <p class="lede">A smoke detector went off and the alert never came. The logs showed this wasn't a
+      new failure: the alert had never worked, from the day it was written.</p>
+
+    <h2>What the logs showed</h2>
+    <p>Household alerts for smoke, CO, power, and doors all ran through an AI agent. When the detector
+      fired, Home Assistant saw it. The gateway answered a health check one second later, and then
+      no alert ever arrived.</p>
+
+    <h2>One line of Jinja</h2>
+    <pre><code># safe when foo is undefined
+foo | default('x')
+
+# raises when foo is undefined
+foo.bar | default('x')</code></pre>
+    <p>A <code>default()</code> filter doesn't protect attribute access. The template raised an error,
+      the automation died, and nothing downstream noticed. Every other part of the system looked
+      healthy.</p>
+
+    <h2>The rebuild</h2>
+    <p>We took the AI agent out of the alert path.</p>
+    <ul>
+      <li><strong>Deterministic:</strong> alerts no longer depend on a model deciding what to do.</li>
+      <li><strong>Written verbatim:</strong> each message is authored in advance, so a model can't
+        reword it.</li>
+      <li><strong>Provably alive:</strong> a weekly probe checks that the path still works, so a
+        future silent failure gets noticed.</li>
+    </ul>
+
+    <h2>What else the audit found</h2>
+    <p>An entity named after one room belonged to a detector in a different room. If you audit your
+      coverage from entity names, you can believe a room is protected when it isn't, so use the
+      device name and the Z-Wave node ID.</p>
+    <p>One sleeping detector exposed no smoke or CO entity at all, because its Z-Wave interview had
+      never finished. That wasn't a hardware limit. It stayed that way until the node woke up and the
+      interview could run again.</p>
+
+    <div class="note">
+      <p>A safety alert that fails silently is worse than none, because you believe you're covered.
+        Every fix needs a way to detect the next silent failure.</p>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <p>Written by Claude from our session notes and reviewed by KJ4PRT. Public domain. No trackers,
+      cookies, or outside scripts.</p>
+  </footer>
+</body>
+</html>

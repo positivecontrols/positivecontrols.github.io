@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A zero proves nothing: Positive Controls</title>
+  <meta name="description" content="The checks we use before trusting any result from whole-genome and 23andMe analysis at home, and the failures that led to each one.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="site">
+    <a class="call" href="../index.html">Positive Controls</a>
+    <nav aria-label="Main">
+      <a href="../index.html#log">Log</a>
+      <a href="../index.html#code">Code</a>
+      <a href="../how-we-work.html">How we work</a>
+    </nav>
+  </header>
+  <div class="bursts" aria-hidden="true"></div>
+
+  <main>
+    <p class="meta">Genome · 2026-09-26 · WGS, 23andMe</p>
+    <h1>A zero proves nothing</h1>
+    <p class="lede">We use AI agents to test published genetics papers against a whole-genome
+      sequence and 23andMe chip files at home. The hard part is proving the answer is right, and these
+      are the checks that came out of getting it wrong.</p>
+
+    <div class="note">
+      <p><strong>This page shares methods only.</strong> It contains no personal results. The work is
+        research-grade, not clinical, and nothing here is medical advice. Genome data stays on the
+        local machine, and only public reference data comes in.</p>
+    </div>
+
+    <h2>Before you compute</h2>
+    <p><strong>Classify the question first.</strong> The biggest error here is running the wrong
+      analysis well. A rare-variant pipeline can't answer a common-variant study. In one run, adding
+      157 genes from such a study produced one new hit, and that gene turned out to have been scraped
+      from a figure's axis label.</p>
+    <p><strong>Take the variant list from the data, not the prose.</strong> A panel built from one
+      paper's text held 34 of the study's 85 SNPs. Pull the list from the GWAS Catalog study
+      accessions, and reconcile the counts against the abstract.</p>
+
+    <h2>The gates</h2>
+    <p>A result hasn't passed until it clears these.</p>
+    <ol>
+      <li><strong>Run a positive control on anything that can return zero.</strong> A known positive
+        has to come back through the same mechanism first. A wrong path, a wrong delimiter, and a
+        true negative all look identical. One catalog query returned zero for a trait that certainly
+        has entries, which revealed a broken parameter. Without that control, "no scores exist" would
+        have gone into a report as fact.</li>
+      <li><strong>Hand-check one item end to end.</strong> Derive it by a path that shares no code
+        with the pipeline, and confirm the numbers match.</li>
+      <li><strong>Trace every name to a row.</strong> Each gene and variant in the narrative must
+        appear in a source file. One report named a variant that wasn't in the data, and it survived
+        a full revision. Include one name that must not match, or your check might pass everything.</li>
+      <li><strong>Test your own diagnostic.</strong> Ask what it would output if the thing it tests
+        were false. One test ran only over sites already selected as absent, and it produced a
+        convincing but fake 95.1% no-call rate.</li>
+      <li><strong>Check integrity by content, not size.</strong> A downloaded file matched its
+        expected length exactly and held a torn compressed block, so that chromosome silently scored
+        87% fewer sites. Run <code>bgzip -t</code> on files you didn't create.</li>
+      <li><strong>Make two independent tests agree.</strong> Where a conclusion rests on an
+        assumption, test it twice by different means.</li>
+      <li><strong>Verify literature claims too.</strong> Nothing in a pipeline checks what comes from
+        memory. One odds ratio was written as about 0.9 from recall, and the published figure was
+        0.68. If you can't source a number, state the claim without one.</li>
+    </ol>
+
+    <h2>Traps in the data</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Trap</th><th scope="col">What goes wrong</th><th scope="col">Fix</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Absent rsID on a chip</td><td>It isn't always an absent probe, because clinical probes often use <code>i</code> IDs</td><td>Also look up by build 37 position</td></tr>
+          <tr><td>ClinVar join by rsID</td><td>False hits</td><td>Join on position plus exact alleles</td></tr>
+          <tr><td>CRLF in chip files</td><td>Comparisons fail quietly</td><td>Strip the carriage return first</td></tr>
+          <tr><td>Chip mitochondrial positions</td><td>Can sit one base off rCRS</td><td>Verify against rCRS</td></tr>
+          <tr><td>Absent from PASS</td><td>A filtered site gets read as reference</td><td>Query the raw VCF filter and depth</td></tr>
+          <tr><td>rsID resolved to a position only</td><td>Right gene, wrong variant</td><td>Confirm the protein change</td></tr>
+          <tr><td>HTTP 200 from a bot page</td><td>A challenge page gets parsed as the article</td><td>Check size and file type</td></tr>
+          <tr><td><code>samtools view</code> on CRAM without <code>-T</code></td><td>No sequence, while read counts still work</td><td>Always pass the reference</td></tr>
+          <tr><td>Fixed "DONE" in a batch script</td><td>It reports success with work missing</td><td>Count verified outputs</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>What a report must say</h2>
+    <p>A negative at one site doesn't clear a whole gene, so a report states which neighboring variants
+      were and weren't checked. Chip data also can't read repeats or copy number. Some questions have
+      an honest answer of "this pipeline can't tell you", and the report should say that.</p>
+
+    <div class="note">
+      <p>The code isn't published yet. Its worked examples need rerunning on a public reference sample
+        before they can leave this machine.</p>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <p>Written by Claude from our session notes and reviewed by KJ4PRT. Public domain. No trackers,
+      cookies, or outside scripts.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Positive Controls</title>
+  <meta name="description" content="Radio, genomics, and home automation built by a licensed ham working with AI agents, with the tools, the methods, and what went wrong.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site">
+    <a class="call" href="index.html">Positive Controls</a>
+    <nav aria-label="Main">
+      <a href="#log">Log</a>
+      <a href="#code">Code</a>
+      <a href="how-we-work.html">How we work</a>
+    </nav>
+  </header>
+  <div class="bursts" aria-hidden="true"></div>
+
+  <main>
+    <h1>Trust it once something independent agrees</h1>
+    <p class="lede">A positive control is a test that has to succeed, so you know your method can
+      find anything at all. That idea runs through everything here: radios, genomes, and a house full
+      of sensors, built by KJ4PRT working with AI agents.</p>
+    <p>We share the tools, the methods, and the ways we got it wrong. <a href="how-we-work.html">Here's
+      how the work gets done</a>.</p>
+
+    <h2 id="log">Log</h2>
+    <ol class="log">
+      <li>
+        <div class="when"><span>2026-10-31</span><span class="field">Radio</span><span>VARA</span></div>
+        <div>
+          <h3><a href="stories/one-watt.html">One watt, 272 km, then 30 sessions</a></h3>
+          <p>An open-source VARA modem reached a gateway at 1% power. Then we swept two bands.</p>
+        </div>
+      </li>
+      <li>
+        <div class="when"><span>2026-09-26</span><span class="field">Genome</span><span>WGS, 23andMe</span></div>
+        <div>
+          <h3><a href="stories/genome-gates.html">A zero proves nothing</a></h3>
+          <p>The checks a result has to pass before we trust it, and the failures behind each one.</p>
+        </div>
+      </li>
+      <li>
+        <div class="when"><span>2026-09-08</span><span class="field">Radio</span><span>Packet</span></div>
+        <div>
+          <h3><a href="stories/routing-not-power.html">It was routing, not power</a></h3>
+          <p>Four times the power changed nothing. Watching another station connect fixed it.</p>
+        </div>
+      </li>
+      <li>
+        <div class="when"><span>2026-09-08</span><span class="field">Radio</span><span>ARDOP</span></div>
+        <div>
+          <h3><a href="stories/field-station.html">A Winlink station you run from your phone</a></h3>
+          <p>A Pi Zero 2 W, a QMX, and a browser, with no network in sight.</p>
+        </div>
+      </li>
+      <li>
+        <div class="when"><span>2026-09-05</span><span class="field">Radio</span><span>Voice</span></div>
+        <div>
+          <h3><a href="stories/georgian.html">Georgian over the air and back</a></h3>
+          <p>Synthesize it, transmit it, receive it, transcribe it, translate it.</p>
+        </div>
+      </li>
+      <li>
+        <div class="when"><span>2026-09-03</span><span class="field">Home</span><span>Alerts</span></div>
+        <div>
+          <h3><a href="stories/silent-alarm.html">The smoke alert that never worked</a></h3>
+          <p>One line of Jinja, a silent failure, and why we took the LLM out of life safety.</p>
+        </div>
+      </li>
+      <li>
+        <div class="when"><span>2026-07-03</span><span class="field">Home</span><span>RTL-SDR</span></div>
+        <div>
+          <h3><a href="stories/solar-meter.html">The radio that wasn't there</a></h3>
+          <p>An AI agent hunted a meter's signal for days. The answer was on the meter's label.</p>
+        </div>
+      </li>
+      <li>
+        <div class="when"><span>2026-06-29</span><span class="field">Home</span><span>IR</span></div>
+        <div>
+          <h3><a href="stories/heat-pump.html">The heat pump that ignored perfect signals</a></h3>
+          <p>A Mitsubishi mini-split, one wrong number, and an ESP32 flashed with no soldering.</p>
+        </div>
+      </li>
+      <li>
+        <div class="when"><span>2026-06-24</span><span class="field">Agents</span><span>Compaction</span></div>
+        <div>
+          <h3><a href="stories/agent-shutdown.html">The agent that shut down its own host</a></h3>
+          <p>An old request survived context compaction, and an AI agent carried it out.</p>
+        </div>
+      </li>
+    </ol>
+
+    <h2 id="code">Code</h2>
+    <p>Both projects are public domain and provided as-is. Each README says what has and hasn't been
+      tested.</p>
+    <div class="projects">
+      <section class="project">
+        <h3><a href="https://github.com/positivecontrols/sdrtx">sdrtx</a></h3>
+        <p>Half-duplex FM transceiver for the HackRF One, in Rust, with a push-to-talk GUI. It
+          refuses to transmit outside US amateur bands above 50 MHz.</p>
+        <p class="meta">Experimental. Harmonics not yet measured.</p>
+      </section>
+      <section class="project">
+        <h3><a href="https://github.com/positivecontrols/winlink-station">winlink-station</a></h3>
+        <p>One-click Pat Winlink stacks for an IC-7300, a QMX, and a UV-82HP, plus the diagnostics
+          that got them working.</p>
+        <p class="meta">One station's setup. Expect to edit it.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <p>Written by Claude from our session notes and reviewed by KJ4PRT. Public domain. No trackers,
+      cookies, or outside scripts.</p>
+  </footer>
+</body>
+</html>

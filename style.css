@@ -1,0 +1,295 @@
+:root {
+  color-scheme: light dark;
+  --paper: #f6f1e7;
+  --card: #fffaf0;
+  --ink: #1d1b18;
+  --muted: #6a6358;
+  --rule: #d9d0bf;
+  --accent: #a8480c;
+  --code-bg: #efe7d8;
+  --serif: Charter, "Bitstream Charter", Georgia, "Noto Serif", serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #12110f;
+    --card: #1a1815;
+    --ink: #ece6da;
+    --muted: #a59c8c;
+    --rule: #2e2a24;
+    --accent: #ffb454;
+    --code-bg: #211e19;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 18px/1.6 var(--serif);
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.15em;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.site,
+main,
+.foot {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.site {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  padding-top: 1.5rem;
+}
+
+.call {
+  color: var(--ink);
+  font: 700 1.3rem/1.2 var(--mono);
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.site nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  font: 0.9rem/1.8 var(--mono);
+}
+
+/* Decorative: reads like ARQ bursts on a waterfall. */
+.bursts {
+  height: 6px;
+  max-width: 44rem;
+  margin: 0.75rem auto 0;
+  background: linear-gradient(
+    90deg,
+    var(--accent) 0 6%, transparent 6% 8%,
+    var(--accent) 8% 11%, transparent 11% 15%,
+    var(--accent) 15% 31%, transparent 31% 34%,
+    var(--accent) 34% 36%, transparent 36% 44%,
+    var(--accent) 44% 58%, transparent 58% 60%,
+    var(--accent) 60% 62%, transparent 62% 69%,
+    var(--accent) 69% 88%, transparent 88% 91%,
+    var(--accent) 91% 93%, transparent 93% 100%
+  );
+}
+
+main {
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+h1 {
+  margin: 0 0 0.75rem;
+  font-size: 2.2rem;
+  line-height: 1.15;
+}
+
+h2 {
+  margin: 2.5rem 0 0.5rem;
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+
+.lede {
+  margin-top: 0;
+  font-size: 1.2rem;
+}
+
+.meta {
+  margin: 0 0 0.5rem;
+  color: var(--muted);
+  font: 0.85rem/1.5 var(--mono);
+}
+
+code,
+pre {
+  font-family: var(--mono);
+  font-size: 0.85em;
+}
+
+code {
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  background: var(--code-bg);
+  overflow-wrap: anywhere;
+}
+
+pre {
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+  border-radius: 4px;
+  background: var(--code-bg);
+}
+
+pre code {
+  padding: 0;
+  background: none;
+}
+
+blockquote {
+  margin: 1rem 0;
+  padding-left: 1rem;
+  border-left: 3px solid var(--accent);
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font: 0.85rem/1.4 var(--mono);
+}
+
+th,
+td {
+  padding: 0.45rem 0.6rem;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.log {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.log li {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 0 1rem;
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+.log .when {
+  color: var(--muted);
+  font: 0.8rem/1.6 var(--mono);
+}
+
+.log .when span {
+  display: block;
+}
+
+.log .when .field {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.log h3 {
+  margin: 0 0 0.15rem;
+  font-size: 1.1rem;
+  line-height: 1.3;
+}
+
+.log p {
+  margin: 0;
+}
+
+.projects {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.project {
+  padding: 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--card);
+}
+
+.project h3 {
+  margin: 0 0 0.35rem;
+  font: 700 1rem/1.3 var(--mono);
+}
+
+.project p {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+
+.note {
+  margin: 1.5rem 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--card);
+}
+
+.note p {
+  margin: 0;
+}
+
+.foot {
+  padding-top: 1rem;
+  padding-bottom: 2.5rem;
+  color: var(--muted);
+  font: 0.8rem/1.6 var(--mono);
+}
+
+.foot p {
+  margin: 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+}
+
+@media (max-width: 40rem) {
+  body {
+    font-size: 17px;
+  }
+
+  h1 {
+    font-size: 1.8rem;
+  }
+
+  th,
+  td {
+    padding: 0.4rem 0.35rem;
+  }
+
+  .projects {
+    grid-template-columns: 1fr;
+  }
+
+  .log li {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+
+  .log .when span {
+    display: inline;
+  }
+
+  .log .when span + span::before {
+    content: " · ";
+  }
+}

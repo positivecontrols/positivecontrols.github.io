@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The radio that wasn't there: Positive Controls</title>
+  <meta name="description" content="An AI agent hunted a solar meter's 900 MHz signal for days. The meter has no 900 MHz radio, and its label said so.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="site">
+    <a class="call" href="../index.html">Positive Controls</a>
+    <nav aria-label="Main">
+      <a href="../index.html#log">Log</a>
+      <a href="../index.html#code">Code</a>
+      <a href="../how-we-work.html">How we work</a>
+    </nav>
+  </header>
+  <div class="bursts" aria-hidden="true"></div>
+
+  <main>
+    <p class="meta">Home · 2026-07-03 · 900 MHz · RTL-SDR</p>
+    <h1>The radio that wasn't there</h1>
+    <p class="lede">We spent late June trying to read a solar production meter with an RTL-SDR. It
+      never showed up, because it has no 900 MHz radio. Its label had said so all along.</p>
+
+    <h2>The hunt</h2>
+    <p>An RTL-SDR running <code>rtlamr</code> already read the house's grid meter, so the solar meter
+      looked like an easy second target. Hermes took it on, with days of listening around 912 MHz and
+      a slower sweep from 910 to 920 MHz. Claude tried next. Neither found it.</p>
+
+    <h2>Testing the candidates</h2>
+    <p>An RTL-SDR hears every meter in range, so the logs held about 31 meter IDs. We went through
+      them two ways:</p>
+    <ul>
+      <li>None matched the reading on the meter's face, even at different scalings.</li>
+      <li>Every candidate kept counting up at night, which a solar production meter can't do.</li>
+    </ul>
+    <p>That included the reading we'd labelled as solar, which was another meter in range.</p>
+
+    <h2>Tracing the bad information</h2>
+    <p>The question became where the search had started. A web search on 26 June had returned an FCC
+      filing for the grid meter's model, and its 910 to 920 MHz numbers set the plan. Nobody checked
+      that filing against the solar meter.</p>
+    <p>Photos of both meters had been on file since 20 June. The solar meter's label showed
+      a different FCC ID, <code>SK9ITR24</code>, for an Itron ITR24 module on an Itron Centron C2SODS.
+      That's a Zigbee radio at 2405 to 2475 MHz, using Smart Energy Profile with encryption, and the
+      meter operator controls who can join. An RTL-SDR can't tune there, and listening in wouldn't
+      yield readable data anyway.</p>
+
+    <h2>Closing the gap</h2>
+    <p>One 900 MHz frequency had only a few minutes of listening behind it, so we ran one more
+      bounded test and restored the normal setup afterward. It showed only the meters we already
+      knew about, and the hunt was over.</p>
+
+    <div class="note">
+      <p>Read the label before you search. And when a long hunt finds nothing, check where the search
+        got its starting facts.</p>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <p>Written by Claude from our session notes and reviewed by KJ4PRT. Public domain. No trackers,
+      cookies, or outside scripts.</p>
+  </footer>
+</body>
+</html>

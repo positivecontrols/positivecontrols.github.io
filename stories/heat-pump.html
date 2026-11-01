@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The heat pump that ignored perfect signals: Positive Controls</title>
+  <meta name="description" content="A Mitsubishi mini-split ignored correct IR frames at 50% carrier duty and answered at 33%, then an ESP32 board took over with no soldering.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="site">
+    <a class="call" href="../index.html">Positive Controls</a>
+    <nav aria-label="Main">
+      <a href="../index.html#log">Log</a>
+      <a href="../index.html#code">Code</a>
+      <a href="../how-we-work.html">How we work</a>
+    </nav>
+  </header>
+  <div class="bursts" aria-hidden="true"></div>
+
+  <main>
+    <p class="meta">Home · 2026-06-29 · 38 kHz IR</p>
+    <h1>The heat pump that ignored perfect signals</h1>
+    <p class="lede">A Mitsubishi MSZ-FS15NA mini-split ignored every IR frame we sent it, even from
+      point-blank range. The frames were correct. The carrier's duty cycle was wrong.</p>
+
+    <h2>Everything looked right</h2>
+    <p>The goal was to control the heat pump from Home Assistant. Our first rig was a USB IR blaster
+      on a media player. It sent frames, and a separate IR receiver captured them, so the loopback
+      test passed. The heat pump still did nothing.</p>
+    <p>We blamed USB underruns, and then optical range. Both theories were wrong.</p>
+
+    <h2>The fix was one number</h2>
+    <p>Every attempt had sent the 38 kHz carrier at 50% duty. The Mitsubishi receiver wants about
+      33%. At 50% it never registered, and at 33% it worked.</p>
+    <p>The proof came from the heat pump itself: the same rig that was ignored at 50% got a response
+      at 33%. Later, a completely different board at 33% worked too.</p>
+    <p>A Flipper Zero gave us a separate check on the frame format. Its captures of the real remote
+      all decoded with valid checksums under the format we'd worked out:</p>
+    <ul>
+      <li>38 kHz carrier at 33% duty.</li>
+      <li>A frame of 18 bytes, 17 of payload and 1 of checksum, sent twice per press.</li>
+      <li>The checksum is the sum of bytes 0 to 16, modulo 256.</li>
+      <li>Bytes 0 to 4 are a fixed header: <code>23 cb 26 01 00</code>.</li>
+      <li>Byte 5 carries the power bit, <code>0x20</code>.</li>
+    </ul>
+    <p>Our notes first counted the <code>0.33</code> in the Flipper's file as more proof of the duty
+      cycle. It isn't. That's the default Flipper writes for IR files, and an IR receiver strips the
+      carrier, so it can't measure duty at all. It looked like a second witness and wasn't one.</p>
+
+    <h2>Moving to an ESP32</h2>
+    <p>A small ready-made board made the rig much simpler: a DOIT ESP32-WROOM-32E IR transceiver
+      marked <code>ESP32_IR_TR_WIFI_V1.1</code>. With ESPHome on it, the heat pump becomes a normal
+      Home Assistant climate entity. These two settings do the work:</p>
+    <pre><code>remote_transmitter:
+  pin: GPIO4
+  carrier_duty_percent: 33%
+
+climate:
+  - platform: mitsubishi
+    name: "Mitsubishi"</code></pre>
+
+    <h2>No soldering needed</h2>
+    <p>Getting ESPHome onto the board took longer than the config. Its USB-C port only carries power,
+      so nothing shows up when you plug it into a computer. We soldered the header and serial still
+      wouldn't sync. Then we found the way in, which was already on the board:</p>
+    <ol>
+      <li>Join the board's <code>IR_WIFI</code> network.</li>
+      <li>Open <code>http://192.168.4.1/u</code> in a real browser, not the captive portal popup.</li>
+      <li>Upload <code>firmware.ota.bin</code>, not <code>firmware.factory.bin</code>.</li>
+      <li>Let it reboot, and don't unplug it.</li>
+    </ol>
+    <p>Add an <code>ap:</code> recovery network to your config before you flash. Without one, a failed
+      WiFi join means opening the case.</p>
+
+    <h2>Checking it worked</h2>
+    <p>Your phone's front camera can usually see an IR LED flicker, which proves the chain before you
+      carry the board to the unit. Once it was in place, the heat pump beeped and spun up its fan on
+      COOL, and powered down on OFF. If your IoT network is isolated, make sure the board can reach
+      Home Assistant, or it will join WiFi happily and never appear.</p>
+
+    <div class="note">
+      <p>A passing loopback test only proves your receiver hears you. It says nothing about whether
+        the device you care about does.</p>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <p>Written by Claude from our session notes and reviewed by KJ4PRT. Public domain. No trackers,
+      cookies, or outside scripts.</p>
+  </footer>
+</body>
+</html>

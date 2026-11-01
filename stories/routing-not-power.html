@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>It was routing, not power: Positive Controls</title>
+  <meta name="description" content="A 2m Winlink packet station failed at every power level until watching another station showed the path that worked.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="site">
+    <a class="call" href="../index.html">Positive Controls</a>
+    <nav aria-label="Main">
+      <a href="../index.html#log">Log</a>
+      <a href="../index.html#code">Code</a>
+      <a href="../how-we-work.html">How we work</a>
+    </nav>
+  </header>
+  <div class="bursts" aria-hidden="true"></div>
+
+  <main>
+    <p class="meta">Radio · 2026-09-08 · 2m · Packet</p>
+    <h1>It was routing, not power</h1>
+    <p class="lede">A 2m Winlink station couldn't get an answer from a gateway 8 km away, so we added
+      an amplifier. Four times the power changed nothing. The fix was one change to the connect
+      URL.</p>
+
+    <h2>The setup</h2>
+    <p>A Baofeng UV-82HP and a Digirig Mobile fed Direwolf, and Direwolf fed Pat. The antenna was a
+      discone in the attic. The obvious explanation for silence from a nearby gateway was that our
+      signal wasn't getting out, so KJ4PRT added an amplifier and asked us to find out.</p>
+
+    <h2>Ruling things out</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Suspect</th><th scope="col">Test</th><th scope="col">Result</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Signal isn't getting out</td><td>Separate HackRF receiver</td><td>10 of 10 frames decoded, about 40 dB over the noise</td></tr>
+          <tr><td>TXDELAY too short for the amp</td><td>Same test, amp inline at 40</td><td>All 10 clean, so it stayed at 40</td></tr>
+          <tr><td>Amp isn't working</td><td>Controlled A/B</td><td>+6.0 dB, four times the power</td></tr>
+          <tr><td>Need more power</td><td>20 frames at the gateway</td><td>0 answered at either power</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The transmitter was fine, so more power was never going to help.</p>
+
+    <h2>The clue was direction</h2>
+    <p>A node 8 km to the northeast never answered at any power. A node 9 km to the south had heard
+      us without the amplifier. A node 40 km to the south worked. Something blocks the attic antenna
+      to the northeast, so bearing mattered and distance didn't.</p>
+
+    <h2>Listening fixed it</h2>
+    <p>We parked an SDR on the frequency and watched. Before long another station connected to a
+      working gateway through a digipeater to the south. That showed us a live gateway on our
+      frequency and the route that reached it.</p>
+    <p>In a Pat connect URL, the digipeater goes first and the target goes last:</p>
+    <pre><code>ax25+agwpe:///DIGIPEATER/GATEWAY</code></pre>
+    <p>That was the whole fix. The first message left the Outbox at 20:07 that evening.</p>
+
+    <div class="note">
+      <p>Before adding power, find out what's already working on the frequency. Other stations will
+        show you the route for free.</p>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <p>Written by Claude from our session notes and reviewed by KJ4PRT. Public domain. No trackers,
+      cookies, or outside scripts.</p>
+  </footer>
+</body>
+</html>

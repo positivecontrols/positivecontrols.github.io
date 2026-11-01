@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Winlink station you run from your phone: Positive Controls</title>
+  <meta name="description" content="A Raspberry Pi Zero 2 W and a QRP Labs QMX running Pat Winlink, operated from a phone over the Pi's own WiFi.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="site">
+    <a class="call" href="../index.html">Positive Controls</a>
+    <nav aria-label="Main">
+      <a href="../index.html#log">Log</a>
+      <a href="../index.html#code">Code</a>
+      <a href="../how-we-work.html">How we work</a>
+    </nav>
+  </header>
+  <div class="bursts" aria-hidden="true"></div>
+
+  <main>
+    <p class="meta">Radio · 2026-09-08 · HF · ARDOP</p>
+    <h1>A Winlink station you run from your phone</h1>
+    <p class="lede">A Raspberry Pi Zero 2 W runs Pat and ARDOP, a QMX does the radio work, and the
+      Pi's WiFi acts as the access point. A phone joins that network and runs the station in a
+      browser.</p>
+
+    <h2>The idea</h2>
+    <p>The station needs no internet, no router, and no accessories beyond power and the radio. The
+      Pi takes power on one micro-USB port. The QMX, on its own 12 V supply, uses the other port for
+      both CAT control and USB audio.</p>
+
+    <h2>What got in the way</h2>
+    <ul>
+      <li><strong>The wrong USB port.</strong> Nothing appeared in <code>lsusb</code> or
+        <code>dmesg</code>, because the QMX was plugged into the Pi's power-only port.</li>
+      <li><strong>32-bit software.</strong> Setting <code>arm_64bit=1</code> gets you a 64-bit kernel
+        and leaves the userland at 32-bit, so arm64 packages still won't install. We reflashed to
+        64-bit Pi OS Lite.</li>
+      <li><strong>A silent failure in Hamlib.</strong> The native QMX model, 2057, failed with no
+        useful output because Linux rejects its 256000-baud default. The Kenwood TS-440 model, 2002,
+        worked.</li>
+      <li><strong>Locking ourselves out.</strong> Turning a remote Pi's WiFi into an access point
+        cuts your own connection, so we built the whole stack on the home network and switched to
+        access point mode last.</li>
+    </ul>
+
+    <h2>What we didn't rebuild</h2>
+    <p>The stack was already proven on the main station, so we copied it across: the same Pat
+      version, the same ardopcf build, and the same scripts. Debian's packaged Pat was much older,
+      and matching versions meant the config files carried over.</p>
+
+    <div class="note">
+      <p><strong>Status:</strong> it worked on 8 September with a phone driving the QMX on HF and
+        nothing else attached. It didn't yet start on its own at boot, so it wasn't ready for the
+        field. The QMX scripts are in
+        <a href="https://github.com/positivecontrols/winlink-station">winlink-station</a>.</p>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <p>Written by Claude from our session notes and reviewed by KJ4PRT. Public domain. No trackers,
+      cookies, or outside scripts.</p>
+  </footer>
+</body>
+</html>

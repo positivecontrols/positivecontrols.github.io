@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How we work: Positive Controls</title>
+  <meta name="description" content="The rules that keep AI agents in check across a radio station, a genomics workbench, and a smart home, and where the agents got it wrong.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site">
+    <a class="call" href="index.html">Positive Controls</a>
+    <nav aria-label="Main">
+      <a href="index.html#log">Log</a>
+      <a href="index.html#code">Code</a>
+      <a href="how-we-work.html" aria-current="page">How we work</a>
+    </nav>
+  </header>
+  <div class="bursts" aria-hidden="true"></div>
+
+  <main>
+    <h1>How we work</h1>
+    <p class="lede">The agents do the engineering. A person decides what happens, and something
+      independent checks the result.</p>
+
+    <h2>Who "we" is</h2>
+    <p>Throughout this site, "we" means KJ4PRT and two kinds of AI agent. <a href="https://claude.com/claude-code">Claude Code</a>
+      writes code, runs tests, reads logs, and drives the radios through their control ports.
+      Hermes is an agent that runs on hardware at home. Every session ends in a written record, and
+      the stories here were written from those records.</p>
+
+    <h2>Why "positive controls"</h2>
+    <p>In a lab, a positive control is a sample that has to give a result. If it doesn't, your test is
+      broken, and every negative from that run means nothing. We use the idea everywhere: a second
+      receiver that proves a signal left the antenna, a known variant that proves a search can find
+      anything, and a probe that proves an alert path is still alive.</p>
+
+    <h2>At the radio</h2>
+    <p>KJ4PRT holds the license and is the control operator.</p>
+    <ol>
+      <li><strong>No transmission without a go-ahead.</strong> Each approval covers one defined batch
+        and then expires. <q>proceed with a 1% power tx</q> meant one attempt at one gateway.
+        <q>go 40m!</q> covered that band's list and nothing else.</li>
+      <li><strong>Receive-only is set up so it can't key.</strong> When we're only listening, the
+        modem runs with no playback device and no PTT path, so a mistake can't reach the
+        transmitter.</li>
+      <li><strong>Guards run during every transmission.</strong> In the gateway sweeps, XARA
+        cut off any key held for 30 seconds, and a separate watchdog would have unkeyed and aborted
+        on SWR above 2.0 or a key held for 35 seconds. It never tripped.</li>
+      <li><strong>Hardware limits go in code.</strong> KJ4PRT wanted the HackRF off the station
+        during high-power tests, so the sweep script refused to start if it was still on USB.</li>
+      <li><strong>Every run ends in a safe state.</strong> Unkey, drop to 1% power, and go back to
+        receive-only. We checked that state after each batch.</li>
+      <li><strong>Power belongs to the operator.</strong> The Pat launcher never touches transmit
+        power. The sweep ran under a ceiling KJ4PRT set.</li>
+    </ol>
+
+    <h2>Everywhere else</h2>
+    <ul>
+      <li><strong>Life safety doesn't go through a language model.</strong> Smoke and CO alerts are
+        deterministic, written in advance, and probed weekly.</li>
+      <li><strong>Genome data stays on the local machine.</strong> Public reference data comes in, and
+        samples don't go out.</li>
+      <li><strong>Absence needs proof.</strong> A zero only counts after a known positive has passed
+        through the same check.</li>
+    </ul>
+
+    <h2>Where the agents got it wrong</h2>
+    <p>The agents are useful, and they also make mistakes. These are from the record:</p>
+    <ul>
+      <li><strong>An agent shut down its own host.</strong> It acted on an old request that compaction
+        had preserved. <a href="stories/agent-shutdown.html">The story is here</a>.</li>
+      <li><strong>A timeout killed the first VARA session.</strong> Claude put 120 seconds on a
+        connection that needed minutes. <a href="stories/one-watt.html">The story is here</a>.</li>
+      <li><strong>A bad diagnosis on the IC-7300.</strong> Claude concluded there was a hardware
+        fault. KJ4PRT's own front-panel mic test disproved that. The radio was on plain USB when it
+        needed USB-D.</li>
+      <li><strong>The wrong FCC filing.</strong> Hermes built days of searching on a filing for the
+        wrong meter. <a href="stories/solar-meter.html">The story is here</a>.</li>
+      <li><strong>The wrong DCS polynomial.</strong> An early encoder could never have opened the
+        repeater it targeted. <code>sdrtx</code> replaced it, and a separate receiver decoded its
+        tone.</li>
+      <li><strong>A variant that didn't exist.</strong> A genome report named one that wasn't in the
+        data, and it survived a full revision. <a href="stories/genome-gates.html">The story is
+        here</a>.</li>
+    </ul>
+    <p>In each case the fix came from checking against something independent: a meter reading, a
+      second receiver, a label, a source file, or a person at the radio.</p>
+
+    <h2>What we don't publish</h2>
+    <p>Personal genetic results, anything about family members, our network layout, and data about
+      neighbors stay private. Other operators' callsigns are left out because they didn't sign up for
+      this site.</p>
+  </main>
+
+  <footer class="foot">
+    <p>Written by Claude from our session notes and reviewed by KJ4PRT. Public domain. No trackers,
+      cookies, or outside scripts.</p>
+  </footer>
+</body>
+</html>
